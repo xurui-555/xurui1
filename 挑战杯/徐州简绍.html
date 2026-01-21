@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐州景点介绍 - 楚汉雄风 山水徐州</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 汉风红
+                        secondary: '#2E8B57', // 云龙绿
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-primary font-bold text-2xl">徐州景点</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#scenic" class="hover:text-primary transition-colors">景点列表</a>
+                <a href="#routes" class="hover:text-primary transition-colors">线路规划</a>
+                <a href="#food" class="hover:text-primary transition-colors">美食住宿</a>
+            </div>
+            <button class="md:hidden text-gray-700" id="menuBtn">☰</button>
+        </div>
+        <div class="hidden md:hidden bg-white w-full" id="mobileMenu">
+            <a href="#scenic" class="block px-4 py-2 hover:bg-gray-100">景点列表</a>
+            <a href="#routes" class="block px-4 py-2 hover:bg-gray-100">线路规划</a>
+            <a href="#food" class="block px-4 py-2 hover:bg-gray-100">美食住宿</a>
+        </div>
+    </nav>
+
+    <!-- 英雄区-云龙湖实景 -->
+    <header class="pt-20 pb-16 bg-cover bg-center relative" style="background-image: url('https://img1.baidu.com/it/u=2774272602,3127083206&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=400');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="container mx-auto px-4 text-white relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-shadow">楚汉雄风 山水徐州</h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto">彭祖故国、刘邦故里、项羽故都，一座兼具历史厚重与自然灵秀的城市</p>
+        </div>
+    </header>
+
+    <!-- 景点列表-8大核心景点全补全 -->
+    <section id="scenic" class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-primary">必游景点</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1 云龙湖风景区 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img0.baidu.com/it/u=3110037279,3886684747&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="云龙湖风景区" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">云龙湖风景区</h3>
+                        <p class="text-gray-600 mb-3">5A级免费景区，湖面面积超西湖，环湖骑行/漫步绝佳，云龙山登高望湖，夜景璀璨，含小南湖、苏公岛等景点</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-secondary/10 text-secondary text-sm px-3 py-1 rounded-full">免费·5A</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2 汉文化景区 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img2.baidu.com/it/u=205820001,216233134&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="汉文化景区" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">汉文化景区</h3>
+                        <p class="text-gray-600 mb-3">集齐汉墓、汉兵马俑、汉画像石「汉代三绝」，必逛狮子山楚王陵、水下兵马俑馆，沉浸式感受大汉文化</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">4A·收费</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3 龟山汉墓 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img2.baidu.com/it/u=178965687,2317117111&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="龟山汉墓" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">龟山汉墓</h3>
+                        <p class="text-gray-600 mb-3">被誉为「东方金字塔」，纯人工凿山为墓，墓室布局精妙，石壁平整如切，石刻壁画与排水系统尽显古人智慧</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">4A·收费</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 4 徐州博物馆 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img0.baidu.com/it/u=190207769,3982386908&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="徐州博物馆" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">徐州博物馆</h3>
+                        <p class="text-gray-600 mb-3">国家一级博物馆，乾隆行宫旧址，馆藏金缕玉衣、S型玉龙佩等汉代珍宝，免费开放需预约</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-secondary/10 text-secondary text-sm px-3 py-1 rounded-full">免费·一级馆</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 5 户部山古民居+戏马台 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img1.baidu.com/it/u=312863009,127402122&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="户部山古民居+戏马台" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">户部山+戏马台</h3>
+                        <p class="text-gray-600 mb-3">「彭城第一胜迹」戏马台，项羽屯兵戏马之地；户部山明清古民居群，青砖黛瓦间藏老徐州烟火气</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">部分收费</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 6 窑湾古镇 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img1.baidu.com/it/u=321578302,1993212337&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="窑湾古镇" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">窑湾古镇</h3>
+                        <p class="text-gray-600 mb-3">大运河千年水乡，明清风貌保存完好，吴家大院、赵信隆酱园店必逛，特产窑湾绿豆烧酒远近闻名</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">4A·收费</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 7 淮海战役纪念馆 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="https://img0.baidu.com/it/u=3897470780,273834028&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="淮海战役纪念馆" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">淮海战役纪念馆</h3>
+                        <p class="text-gray-600 mb-3">红色地标，全景画馆沉浸式再现战役场景，馆藏大量文物史料，免费开放，适合红色研学与缅怀先烈</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-secondary/10 text-secondary text-sm px-3 py-1 rounded-full">免费·红色地标</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 8 潘安湖湿地公园 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow md:col-span-2 lg:col-span-1">
+                    <img src="https://img2.baidu.com/it/u=1353351202,3315717842&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="潘安湖湿地公园" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold mb-2">潘安湖湿地公园</h3>
+                        <p class="text-gray-600 mb-3">采煤塌陷区生态转型典范，秋冬池杉泛红、候鸟云集，春日花海烂漫，是摄影、露营、亲子游的好去处</p>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-secondary/10 text-secondary text-sm px-3 py-1 rounded-full">4A·部分收费</span>
+                            <a href="#" class="text-primary hover:underline">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 线路规划-补全1/2/3日游完整路线 -->
+    <section id="routes" class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-primary">经典游玩线路</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- 1日精华游 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-primary">一日精华游（汉风+山水）</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start"><span class="text-primary mr-2">1.</span><span>08:30-11:00 云龙湖+云龙山，环湖漫步登观景台</span></li>
+                        <li class="flex items-start"><span class="text-primary mr-2">2.</span><span>11:30-13:00 云龙湖附近吃地锅鸡、烙馍卷馓子</span></li>
+                        <li class="flex items-start"><span class="text-primary mr-2">3.</span><span>13:30-16:00 徐州博物馆，看金缕玉衣等汉代珍宝</span></li>
+                        <li class="flex items-start"><span class="text-primary mr-2">4.</span><span>16:30-18:00 戏马台怀古，户部山逛明清古街</span></li>
+                        <li class="flex items-start"><span class="text-primary mr-2">5.</span><span>18:30后 回龙窝文艺街区，打卡徐州夜景</span></li>
+                    </ul>
+                </div>
+                <!-- 2日深度游 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-primary">二日深度游（全覆盖）</h3>
+                    <p class="text-gray-600 mb-3 font-medium">DAY1 汉文化专线</p>
+                    <ul class="space-y-2 text-gray-700 mb-3">
+                        <li class="flex items-start"><span class="text-primary mr-2">▷</span><span>汉文化景区→龟山汉墓→徐州博物馆</span></li>
+                        <li class="flex items-start"><span class="text-primary mr-2">▷</span><span>晚餐：户部山美食街，宿市中心/户部山附近</span></li>
+                    </ul>
+                    <p class="text-gray-600 mb-3 font-medium">DAY2 山水+红色专线</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start"><span class="text-primary mr-2">▷</span><span>淮海战役纪念馆→云龙湖→潘安湖湿地公园</span></li>
+                        <li class="flex items-start"><span class="text-primary mr-2">▷</span><span>返程前购窑湾绿豆烧、小孩酥等特产</span></li>
+                    </ul>
+                </div>
+                <!-- 3日慢游 -->
+                <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-primary">三日慢游（含古镇）</h3>
+                    <p class="text-gray-600 mb-2 font-medium">DAY1 市区核心：云龙湖+云龙山+徐州博物馆+户部山+戏马台</p>
+                    <p class="text-gray-600 mb-2 font-medium">DAY2 汉风专场：汉文化景区+龟山汉墓+淮海战役纪念馆，宿市区</p>
+                    <p class="text-gray-600 mb-2 font-medium">DAY3 古镇远郊：窑湾古镇全天游览，逛古街、品酱菜、购特产，傍晚返程</p>
+                    <p class="text-gray-500 text-sm mt-2">提示：窑湾古镇距市区约70公里，建议自驾或乘景区直通车</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美食住宿-补全具体推荐 -->
+    <section id="food" class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-primary">美食住宿推荐</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-xl font-bold mb-3 text-primary">徐州特色美食（必吃）</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✅ 地锅鸡 - 推荐：老家地锅鸡、乡村地锅鸡，饼蘸汤汁最香</li>
+                        <li>✅ 烙馍卷馓子 - 徐州早餐/小吃标配，可加咸菜、馓子、榨菜</li>
+                        <li>✅ 辣汤+煎包 - 两来风、马市街饣它汤，老徐州早餐首选</li>
+                        <li>✅ 把子肉 - 大块五花肉炖至软烂，配米饭/馒头超下饭</li>
+                        <li>✅ 窑湾绿豆烧 - 古镇特产，低度甜酒，可作伴手礼</li>
+                        <li>✅ 小孩酥糖 - 徐州老牌特产，甜而不腻，老少皆宜</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-5">
+                    <h3 class="text-xl font-bold mb-3 text-primary">分区域住宿推荐</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>🏨 云龙湖畔 - 推荐：开元名都、博顿温德姆，湖景房视野佳，适合休闲</li>
+                        <li>🏨 市中心（彭城广场）- 推荐：苏宁凯悦、全季，交通便利，近商场美食</li>
+                        <li>🏨 户部山/回龙窝 - 推荐：各类精品民宿，贴近古街，氛围感拉满</li>
+                        <li>🏨 窑湾古镇内 - 推荐：古镇民宿，夜游古镇方便，体验水乡静谧</li>
+                        <li>💡 贴士：节假日建议提前7-15天预订，性价比更高</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚-预留修改位 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 徐州景点介绍网 - 楚汉雄风 山水徐州</p>
+            <p class="text-gray-400 text-sm mt-2">联系方式：请替换为你的联系方式 | 免责声明：景点信息仅供参考，以现场公示为准</p>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换（功能正常）
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
